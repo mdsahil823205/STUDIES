@@ -24,3 +24,6 @@ day-23 handle input
 day-24 handle checkbox
 day-25 handle radiobox
 day-26 handle select dropdown
+day-27 useref
+day-28 password generator
+day-29 axios
