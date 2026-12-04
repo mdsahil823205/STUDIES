@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+html,
+body {
+  height: 100%;
+  width: 100%;
+  background-color: rgb(39, 38, 38);
+  color: white;
+}
+
+.product-grid {
+  @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 p-3;
+}
+
+/* SingleProduct Styles */
+.single-product-container {
+  @apply p-6 max-w-4xl mx-auto flex flex-col md:flex-row gap-8;
+}
+
+.single-product-img-box {
+  @apply bg-white rounded-xl p-6 flex justify-center items-center md:w-1/2;
+}
+
+.single-product-img {
+  @apply h-80 object-contain;
+}
+
+.single-product-info {
+  @apply flex flex-col gap-4 md:w-1/2;
+}
+
+.single-product-category {
+  @apply text-sm uppercase text-amber-500 font-semibold;
+}
+
+.single-product-title {
+  @apply text-2xl font-bold;
+}
+
+.single-product-desc {
+  @apply text-zinc-400;
+}
+
+.single-product-price {
+  @apply text-2xl font-bold text-amber-400;
+}
+
+.single-product-rating {
+  @apply text-sm text-zinc-400;
+}
+button{
+  padding: 10px 20px;
+  border: 2px solid white;
+}

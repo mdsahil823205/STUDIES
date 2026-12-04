@@ -27,3 +27,9 @@ day-26 handle select dropdown
 day-27 useref
 day-28 password generator
 day-29 axios
+day-30 react router dom
+day-31 fake store project
+day-32 state management
+day-33 context api
+day-34 new app make using of context api
+day-35 redux
