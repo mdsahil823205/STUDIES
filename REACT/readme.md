@@ -32,4 +32,11 @@ day-31 fake store project
 day-32 state management
 day-33 context api
 day-34 new app make using of context api
-day-35 redux
+day-35 redux tool kit
+day-36 employee management system using redux tool kit
+day-37 material ui
+day-38 higher order components
+day-39 custom Hook
+day-40 useeffect lifeCycle
+day-41 React Memo
+day-42 useMemo()

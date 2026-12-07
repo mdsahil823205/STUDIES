@@ -1,1282 +1,387 @@
-# 🧭 React Router DOM — Complete Guide
+# 🧠 State Management in React — Complete Guide
 
-React Router ek **client-side routing library** hai, jisse hum **Single Page Applications (SPA)** banate hain jahan page **bina refresh** hue badalta hai. Is README mein slide ke dono hisse cover hain: **React Router v6 style** (`BrowserRouter` + `Routes` + `Route`) aur **Newer Version** (`createBrowserRouter` + `RouterProvider`, jisme **component load hone se pehle data fetch** hota hai). Saath mein latest version ke import/installation ke changes bhi explain kiye gaye hain.
+**State Management** React applications ki jaan hai. React mein **State** kisi component ki memory hoti hai jo waqt ke saath badalti hai (jaise user input, API data, login status, shopping cart, ya theme) — aur jab bhi state badalti hai, React automatically UI ko update (re-render) karta hai.
+
+Is README mein hum **State kya hai**, **Types of State (Local, Shared, Global, Server State)**, **Level 1: Local State (`useState` & `useReducer`)**, **Level 2: Lifting State Up**, **Level 3: Context API**, **Level 4: External Libraries (`Redux Toolkit` & `Zustand`)**, **Decision Matrix (Kab kaunsa use karein?)**, **Common Mistakes**, aur **Interview Questions** Hinglish mein detail se samjhenge.
 
 ---
 
 ## 📚 Table of Contents
 
-1. [What is React Router?](#1--what-is-react-router)
-2. [⚠️ Version aur Import (zaroor padho)](#2--version-aur-import-zaroor-padho)
-3. [Setup](#3--setup)
-4. [Part A: React Router v6 style](#-part-a-react-router-v6-style)
-   - [A1. Basic Setup](#a1--basic-setup-browserrouter--routes--route)
-   - [A2. Link & NavLink](#a2--link--navlink)
-   - [A3. Dynamic Routing](#a3--dynamic-routing)
-   - [A4. Programmatic Navigation](#a4--programmatic-navigation-usenavigate)
-   - [A5. Redirect (Navigate)](#a5--redirect--navigate-component)
-   - [A6. Nested Routing](#a6--nested-routing)
-5. [Part B: Newer Version (Data Router)](#-part-b-newer-version-data-router)
-   - [B1. Basic Setup](#b1--basic-setup-createbrowserrouter--routerprovider)
-   - [B2. Link, Dynamic, Navigate, Nested](#b2--link--navlink-dynamic-routing-usenavigate-navigate-nested-routing)
-   - [B3. Fetch data before component loads (Loader)](#b3--fetch-data-before-component-loads-loader)
-6. [Declarative vs Data Router](#6--v6-style-vs-newer-version-comparison)
-7. [Mini Project](#-mini-project-blog-app-routes)
-8. [Common Mistakes](#-common-mistakes)
-9. [Interview Questions](#-interview-questions)
-10. [Revision Checklist](#-revision-checklist)
+1. [What is State & Why Do We Need State Management?](#-what-is-state--why-do-we-need-state-management)
+2. [Types of State in React Apps](#-types-of-state-in-react-apps)
+3. [Level 1: Local State (`useState` & `useReducer`)](#-level-1-local-state-usestate--usereducer)
+4. [Level 2: Sharing State Between Siblings (Lifting State Up)](#-level-2-sharing-state-between-siblings-lifting-state-up)
+5. [Level 3: App-Wide State (Context API)](#-level-3-app-wide-state-context-api)
+6. [Level 4: External Global State (`Zustand` & `Redux Toolkit`)](#-level-4-external-global-state-zustand--redux-toolkit)
+7. [Server State vs Client State (`TanStack Query / React Query`)](#-server-state-vs-client-state-tanstack-query--react-query)
+8. [Decision Matrix: Kab Kaunsa Tool Use Karein?](#-decision-matrix-kab-kaunsa-tool-use-karein)
+9. [💡 Tips & Best Practices](#-tips--best-practices)
+10. [⚠️ Common Mistakes](#-common-mistakes)
+11. [🎯 Interview Questions](#-interview-questions)
+12. [✅ Revision Checklist](#-revision-checklist)
 
 ---
 
 ## ⚡ Quick Summary
 
 | Concept | Ek line mein |
-|---------|--------------|
-| **React Router** | Client-side routing library (SPA ke liye) |
-| **SPA** | Ek hi HTML page, **bina refresh** ke "pages" badalte hain |
-| **`BrowserRouter`** | App ko routing ki power deta hai (wrapper) |
-| **`Routes` + `Route`** | URL ko component se map karte hain |
-| **`Link` / `NavLink`** | Bina reload ke navigate (NavLink active style ke saath) |
-| **`useParams`** | URL ke dynamic part (`/users/:id`) padhna |
-| **`useNavigate`** | Code se navigate karna (button click ke baad) |
-| **`Navigate`** | Component se redirect |
-| **`Outlet`** | Nested route ka child yahan dikhta hai |
-| **`createBrowserRouter` + `RouterProvider`** | Newer tarika, **loaders** ke saath data pehle fetch |
+| :--- | :--- |
+| **State** | Component ka dynamic data jiske badalne par UI automatically re-render hota hai |
+| **Local State (`useState`)** | Sirf ek component ke andar use hone wala simple data (input text, toggle, counter) |
+| **Complex Local State (`useReducer`)** | Jab ek hi component mein multiple inter-dependent state transitions hon |
+| **Lifting State Up** | Do sibling components ko same data dene ke liye state ko unke common parent mein rakhna |
+| **Context API** | Bina Prop Drilling ke low-frequency global data (Theme, Auth, Language) share karna |
+| **Zustand / Redux Toolkit** | Bade apps mein frequent aur complex global state (Cart, Notifications, Multi-step flows) manage karna |
+| **TanStack Query (React Query)** | Backend API se aane wale server data (caching, loading, refetching) ko manage karna |
 
 ---
 
-## 1. 🤔 What is React Router?
+## 🤔 What is State & Why Do We Need State Management?
 
-> React Router ek **client-side routing library** hai jo humein **Single Page Applications (SPA)** banane deti hai, jahan:
-
-- ✅ **Users pages ke beech navigate** karte hain **bina page refresh** kiye.
-- ✅ **Sirf zaroori components update** hote hain, isse **performance aur UX behtar** hota hai.
-
-### Normal website vs SPA
-
-```
-Normal website (multi-page):
-  Link click → browser server ko naya request bhejta hai → POORA page reload (white flash)
-
-SPA + React Router:
-  Link click → URL badalta hai → React sirf zaroori component badalta hai → koi reload nahi ⚡
-```
-
-| | **Normal `<a href>`** | **React Router `<Link>`** |
-|---|----------------------|-----------------------------|
-| Page reload | ✅ Poora reload | ❌ Reload nahi |
-| State | Kho jaati hai | **Bachi rehti hai** |
-| Speed | Slow | Fast |
-
-> 💡 **Simple samjho:** Ek hi kitaab (HTML page), jisme React Router **pannein (components) palatta** hai. Kitaab dobara nahi kharidni padti (reload nahi).
-
----
-
-## 2. ⚠️ Version aur Import (zaroor padho)
-
-Slide mein package ka naam **`react-router-dom`** hai, aur do hisse hain: **v6** aur **Newer Version**. Lekin package ke naam mein kaafi badlav aaye hain, isliye ye table dhyan se dekho:
-
-| Version | Package | Import kahan se |
-|---------|---------|-----------------|
-| **v6** | `react-router-dom` | Sab kuch `react-router-dom` se |
-| **v7** | `react-router` (naya), `react-router-dom` bas **compatibility re-export** | `react-router` se (aur `RouterProvider` `react-router/dom` se) |
-| **v8** (June 2026 se current) | **sirf `react-router`** | `react-router` se, aur DOM-specific (jaise `RouterProvider`) **`react-router/dom`** se. **`react-router-dom` hata diya gaya hai** |
-
-### Latest tarika (v8 / naye projects)
-
-```bash
-npm i react-router
-```
+### Normal Variable vs React State
 
 ```jsx
-import { BrowserRouter, Routes, Route, Link } from "react-router";
-import { createBrowserRouter } from "react-router";
-import { RouterProvider } from "react-router/dom";      // RouterProvider yahan se
-```
-
-### Agar tum `react-router-dom` (v6/v7) use kar rahe ho (jaise course mein)
-
-```bash
-npm i react-router-dom
-```
-
-```jsx
-import { BrowserRouter, Routes, Route, Link, createBrowserRouter, RouterProvider }
-  from "react-router-dom";
-```
-
-> 💡 **Kya fark padta hai?** Sirf **import ka path**. **Code (`Routes`, `Route`, `Link`, `useParams`, loaders, etc.) same** rehta hai. Is README ke examples **`react-router`** (current) se import karte hain; agar tumhare project mein `react-router-dom` hai toh bas import line badal do.
-
-### Requirements (v8)
-
-| Cheez | Minimum |
-|-------|---------|
-| Node | 22.22+ |
-| React / React DOM | 19.2.7+ |
-
-> ⚠️ Agar tumhara project purane React (18) par hai toh **v7** (`react-router`, ya `react-router-dom@7`) use karo; v8 ke liye React upgrade chahiye. Interview mein bas itna yaad rakhna: **"v6 se v7/v8 mein concepts same, packages ka structure badla."**
-
----
-
-## 3. ⚙️ Setup
-
-```bash
-npm create vite@latest my-app -- --template react
-cd my-app
-npm install
-npm i react-router          # (ya npm i react-router-dom jab course follow karna ho)
-```
-
-### Folder structure (pages ke saath)
-
-```
-src/
- ├── pages/
- │    ├── Home.jsx
- │    ├── About.jsx
- │    ├── Users.jsx
- │    ├── UserDetail.jsx
- │    └── NotFound.jsx
- ├── components/
- │    └── Navbar.jsx
- ├── App.jsx
- └── main.jsx
-```
-
-### Teeno pages (dono parts mein use honge)
-
-```jsx
-// src/pages/Home.jsx
-export default function Home() {
-  return <h1>🏠 Home Page</h1>;
+// ❌ Normal variable: Value badlegi par screen par UI update NAHI hoga!
+let count = 0;
+function handleClick() {
+  count += 1; // Console mein 1 hoga, screen par 0 hi dikhega
 }
 
-// src/pages/About.jsx
-export default function About() {
-  return <h1>ℹ️ About Page</h1>;
-}
+// ✅ React State: Value badalte hi React component ko re-render karke UI update karega!
+const [count, setCount] = useState(0);
+```
+
+### State Management ki zaroorat kyun padti hai?
+Jab app chhota hota hai toh `useState` kaafi hota hai. Lekin jaise-jaise app bada hota hai:
+* Ek component mein button dabane par doosre kone ke component ka data badalna hota hai (jaise "Add to Cart" dabane par Navbar ke Cart icon mein badge count badhna).
+* Multiple components ko same data chahiye hota hai (User profile, Permissions, Theme).
+* API data ko cache aur sync rakhna padta hai.
+
+In sabko clean, bug-free aur predictable tareeke se handle karne ko **State Management** kehte hain.
+
+---
+
+## 🗂️ Types of State in React Apps
+
+Har state ko ek hi tool se handle nahi karte. Pehle samjho ki state kis category ka hai:
+
+```
+                    ┌──────────────────────────────┐
+                    │      REACT APP STATE         │
+                    └──────────────┬───────────────┘
+       ┌───────────────────────────┼───────────────────────────┐
+       ▼                           ▼                           ▼
+  1. LOCAL STATE             2. GLOBAL CLIENT STATE      3. SERVER / URL STATE
+ (Ek component tak)         (Poore app mein shared)      (API / Browser URL)
+  • Form inputs              • Logged-in User (Auth)      • Products list (API)
+  • Modal open/close         • Shopping Cart              • Search query (?q=react)
+  • Active tab               • Dark/Light Theme           • Pagination (?page=2)
 ```
 
 ---
 
-# 🅰️ Part A: React Router v6 style
+## 🛠️ Level 1: Local State (`useState` & `useReducer`)
 
-> Slide: **Basic Setup (BrowserRouter + Routes + Route), Link & NavLink, Dynamic Routing, Programmatic Navigation (useNavigate), Redirect (Navigate component), Nested Routing**
+### 1. `useState` (Simple State ke liye)
 
----
-
-## A1. 🧱 Basic Setup (BrowserRouter + Routes + Route)
+Jab state sirf ek component (ya uske direct child) ko chahiye ho:
 
 ```jsx
-// src/main.jsx
-import React from "react";
-import ReactDOM from "react-dom/client";
-import { BrowserRouter } from "react-router";
-import App from "./App.jsx";
+import { useState } from "react";
 
-ReactDOM.createRoot(document.getElementById("root")).render(
-  <BrowserRouter>
-    <App />
-  </BrowserRouter>
-);
-```
+function Counter() {
+  const [count, setCount] = useState(0);
 
-```jsx
-// src/App.jsx
-import { Routes, Route } from "react-router";
-import Home from "./pages/Home";
-import About from "./pages/About";
-import NotFound from "./pages/NotFound";
-
-function App() {
-  return (
-    <Routes>
-      <Route path="/" element={<Home />} />
-      <Route path="/about" element={<About />} />
-      <Route path="*" element={<NotFound />} />
-    </Routes>
-  );
-}
-
-export default App;
-```
-
-### Teeno ka kaam
-
-| Component | Kaam |
-|-----------|------|
-| **`<BrowserRouter>`** | **App ko wrap** karta hai aur browser ke URL (History API) se connect karta hai. Poori app ke **upar** lagta hai (aksar `main.jsx` mein) |
-| **`<Routes>`** | Saare `<Route>` ka **container**. URL dekhkar **sirf ek matching route** chunta hai |
-| **`<Route path element>`** | **URL path ko component se map** karta hai |
-
-### `Route` ke props
-
-| Prop | Matlab |
-|------|--------|
-| **`path`** | Kaunsa URL (`"/about"`) |
-| **`element`** | Kaunsa component dikhana hai (**JSX**: `<About />`) |
-
-> ⚠️ `element={<About />}` likhte hain (JSX), `element={About}` nahi. v5 mein `component={About}` hota tha, v6 se ye badal gaya.
-
-### Flow
-
-```
-URL: /about
-   │
-   ▼
-<Routes> sab <Route> check karta hai
-   │
-   ▼
-path="/about" match  →  <About /> screen par
-```
-
-### 404 Page (`path="*"`)
-
-`*` ka matlab **"koi bhi URL jo upar match nahi hua"**. Ye sabse neeche likhte hain.
-
-```jsx
-// src/pages/NotFound.jsx
-import { Link } from "react-router";
-
-export default function NotFound() {
   return (
     <div>
-      <h1>404 - Page Not Found</h1>
-      <Link to="/">Go Home</Link>
+      <h3>Count: {count}</h3>
+      {/* Functional update (prev => prev + 1) hamesha safe rehta hai */}
+      <button onClick={() => setCount((prev) => prev + 1)}>Increase</button>
     </div>
   );
 }
 ```
 
-> 💡 v6 mein routes ka **order matter nahi karta**. Router khud sabse specific match chunta hai (isliye `*` kahin bhi likho chalega, convention sabse neeche hai).
+### 2. `useReducer` (Complex State Logic ke liye)
 
----
-
-## A2. 🔗 Link & NavLink
-
-### `Link`: bina reload ke navigate
+Jab ek hi component mein 4-5 `useState` ek saath badal rahe hon (jaise complex form ya multi-action state), tab `useReducer` code ko clean banata hai:
 
 ```jsx
-import { Link } from "react-router";
+import { useReducer } from "react";
 
-function Navbar() {
-  return (
-    <nav>
-      <Link to="/">Home</Link>
-      <Link to="/about">About</Link>
-    </nav>
-  );
-}
-```
+const initialState = { count: 0, step: 1 };
 
-| | `<a href="/about">` | `<Link to="/about">` |
-|---|--------------------|------------------------|
-| Prop | `href` | **`to`** |
-| Reload | ✅ Hota hai | ❌ Nahi hota |
-
-> ⚠️ Internal pages ke liye **hamesha `<Link>`** use karo. `<a>` sirf **external links** (google.com) ke liye.
-
-### `NavLink`: Link + active styling
-
-> `NavLink` bhi `Link` jaisa hai, lekin ye batata hai ki **current URL se match** ho raha hai ya nahi (**active link**), jisse navbar mein **highlight** kar sakte ho.
-
-```jsx
-import { NavLink } from "react-router";
-
-function Navbar() {
-  return (
-    <nav>
-      <NavLink to="/" end>Home</NavLink>
-      <NavLink to="/about">About</NavLink>
-    </nav>
-  );
-}
-```
-
-React Router active link par **automatically `active` class** laga deta hai:
-
-```css
-/* index.css */
-a.active {
-  color: tomato;
-  font-weight: bold;
-  border-bottom: 2px solid tomato;
-}
-```
-
-### Custom active style (function ke saath)
-
-```jsx
-<NavLink
-  to="/about"
-  className={({ isActive }) => (isActive ? "link active-link" : "link")}
-  style={({ isActive }) => ({ color: isActive ? "tomato" : "black" })}
->
-  About
-</NavLink>
-```
-
-| Part | Matlab |
-|------|--------|
-| **`({ isActive })`** | NavLink function ko ek object deta hai, `isActive` true agar ye link active hai |
-| **`className` / `style` function** | `isActive` ke hisaab se alag class/style |
-
-### `end` prop kyun?
-
-```jsx
-<NavLink to="/">Home</NavLink>
-// "/" har URL ka hissa hai (/about, /users...), isliye Home hamesha active dikhega ❌
-
-<NavLink to="/" end>Home</NavLink>
-// end = "poora match" tabhi active jab URL bilkul "/" ho ✅
-```
-
-### 🆚 Link vs NavLink
-
-| | **Link** | **NavLink** |
-|---|----------|-------------|
-| Navigate (no reload) | ✅ | ✅ |
-| Active state pata | ❌ | ✅ (`isActive`, auto `active` class) |
-| Kab | Normal links | **Navbar / menu** |
-
----
-
-## A3. 🎯 Dynamic Routing
-
-> Jab URL ka ek hissa **badalta rehta hai** (user id, product id), toh path mein **`:param`** likhte hain.
-
-```jsx
-// Routes
-<Route path="/users/:id" element={<UserDetail />} />
-```
-
-```jsx
-// src/pages/UserDetail.jsx
-import { useParams } from "react-router";
-
-export default function UserDetail() {
-  const { id } = useParams();
-  return <h1>User ID: {id}</h1>;
-}
-```
-
-| URL | `id` ki value |
-|-----|---------------|
-| `/users/1` | `"1"` |
-| `/users/42` | `"42"` |
-| `/users/manas` | `"manas"` |
-
-### Kaise kaam karta hai?
-
-- `:id` ek **placeholder** hai, matlab "yahan kuch bhi aa sakta hai".
-- **`useParams()`** ek **object** return karta hai: `{ id: "42" }`.
-
-> ⚠️ **`useParams` ki values hamesha `string` hoti hain!** Number chahiye toh `Number(id)`.
-
-```jsx
-const { id } = useParams();
-const userId = Number(id);
-```
-
-### List se detail page tak (real example)
-
-```jsx
-// src/pages/Users.jsx
-import { Link } from "react-router";
-
-const users = [
-  { id: 1, name: "Manas" },
-  { id: 2, name: "Muskan" },
-  { id: 3, name: "Mehek" },
-];
-
-export default function Users() {
-  return (
-    <ul>
-      {users.map(u => (
-        <li key={u.id}>
-          <Link to={`/users/${u.id}`}>{u.name}</Link>
-        </li>
-      ))}
-    </ul>
-  );
-}
-```
-
-```jsx
-// UserDetail.jsx
-import { useParams } from "react-router";
-
-export default function UserDetail() {
-  const { id } = useParams();
-  const user = users.find(u => u.id === Number(id));
-
-  if (!user) return <p>User not found</p>;
-  return <h1>{user.name}</h1>;
-}
-```
-
-### Multiple params
-
-```jsx
-<Route path="/category/:cat/product/:pid" element={<Product />} />
-
-const { cat, pid } = useParams();      // /category/phones/product/7
-```
-
-### Query string (`?page=2`): `useSearchParams`
-
-```jsx
-import { useSearchParams } from "react-router";
-
-function Products() {
-  const [searchParams, setSearchParams] = useSearchParams();
-  const page = searchParams.get("page") || 1;        // /products?page=2
-
-  return <button onClick={() => setSearchParams({ page: Number(page) + 1 })}>Next</button>;
-}
-```
-
-| | **Route param** (`:id`) | **Query param** (`?page=2`) |
-|---|-------------------------|------------------------------|
-| URL | `/users/5` | `/users?page=2&sort=asc` |
-| Hook | `useParams` | `useSearchParams` |
-| Kab | **Kaun si cheez** (id) | **Filter, search, pagination** |
-
----
-
-## A4. 🚀 Programmatic Navigation (`useNavigate`)
-
-> Jab navigate **code se** karna ho (button click ke baad, form submit ke baad, login ke baad), `Link` nahi, **`useNavigate`** use karte hain.
-
-```jsx
-import { useNavigate } from "react-router";
-
-function Login() {
-  const navigate = useNavigate();
-
-  function handleLogin() {
-    // ... login logic
-    navigate("/dashboard");
+function reducer(state, action) {
+  switch (action.type) {
+    case "INCREMENT":
+      return { ...state, count: state.count + state.step };
+    case "DECREMENT":
+      return { ...state, count: state.count - state.step };
+    case "SET_STEP":
+      return { ...state, step: action.payload };
+    case "RESET":
+      return initialState;
+    default:
+      return state;
   }
-
-  return <button onClick={handleLogin}>Login</button>;
 }
-```
 
-### `navigate()` ke options
+function AdvancedCounter() {
+  const [state, dispatch] = useReducer(reducer, initialState);
 
-```jsx
-navigate("/about");                       // /about par jao
-navigate("/dashboard", { replace: true }); // history replace (back dabane par login par wapas nahi)
-navigate(-1);                              // ek page peeche (browser back)
-navigate(1);                               // ek page aage
-navigate("/search?q=react");               // query string ke saath
-navigate("/profile", { state: { from: "login" } });   // data bhejna
-```
-
-| Call | Kaam |
-|------|------|
-| `navigate("/path")` | Us path par jao |
-| **`navigate(-1)`** | Back button jaisa |
-| **`{ replace: true }`** | History mein **current entry badal** do (back karne par wapas nahi aayega) |
-| `{ state: {...} }` | Next page ko data bhejna (`useLocation().state` se padho) |
-
-### Real example: Form submit ke baad
-
-```jsx
-function AddUser() {
-  const navigate = useNavigate();
-
-  async function handleSubmit(e) {
-    e.preventDefault();
-    await api.post("/users", formData);
-    navigate("/users", { replace: true });     // list par bhejo
-  }
-
-  return <form onSubmit={handleSubmit}>...</form>;
-}
-```
-
-### 🆚 Link vs useNavigate
-
-| | **`<Link>`** | **`useNavigate()`** |
-|---|--------------|---------------------|
-| Kab | **User click** karke jaaye (menu, list) | **Code** decide kare (login ke baad, form submit ke baad) |
-| Type | Component (JSX) | Hook (function) |
-| SEO / accessibility | ✅ Real `<a>` tag | ❌ |
-
-> 💡 **Rule:** Agar user ko seedha link click karna hai → `Link`. Kuch kaam karne ke **baad** navigate karna hai → `useNavigate`.
-
----
-
-## A5. ↪️ Redirect: `Navigate` component
-
-> `<Navigate>` render hote hi **automatically redirect** kar deta hai (component form mein).
-
-```jsx
-import { Navigate } from "react-router";
-
-// 1. Purane URL ko naye par bhejna
-<Route path="/old-about" element={<Navigate to="/about" replace />} />
-
-// 2. Home par aate hi dashboard bhejna
-<Route path="/" element={<Navigate to="/home" />} />
-```
-
-### Protected Route (sabse common use) 🔐
-
-```jsx
-import { Navigate } from "react-router";
-
-function ProtectedRoute({ isLoggedIn, children }) {
-  if (!isLoggedIn) {
-    return <Navigate to="/login" replace />;
-  }
-  return children;
-}
-```
-
-```jsx
-<Route
-  path="/dashboard"
-  element={
-    <ProtectedRoute isLoggedIn={isLoggedIn}>
-      <Dashboard />
-    </ProtectedRoute>
-  }
-/>
-```
-
-### Kaise kaam karta hai?
-
-| Situation | Kya hota hai |
-|-----------|--------------|
-| User **logged in** | `children` (Dashboard) dikhta hai |
-| User **logged in nahi** | `<Navigate to="/login" />` render hota hai → `/login` par redirect |
-
-### 🆚 Navigate vs useNavigate
-
-| | **`<Navigate>`** | **`useNavigate()`** |
-|---|------------------|---------------------|
-| Type | **Component** (JSX mein) | **Hook** (function) |
-| Kab | **Render ke time** redirect (condition ke hisaab se) | **Event ke baad** (click, submit) |
-| Example | Protected route, purana URL redirect | Login button click |
-
-> ⚠️ `navigate("/login")` ko **render ke dauran seedha call mat karo** (component body mein). Ya event handler mein, ya `useEffect` mein. Render ke time redirect ke liye `<Navigate>` use karo.
-
----
-
-## A6. 🪆 Nested Routing
-
-> Routes ke **andar routes**. Parent route ka **layout** (navbar, sidebar) common rehta hai, aur **child route sirf andar ka hissa** badalta hai.
-
-### Layout ke saath
-
-```jsx
-// src/App.jsx
-import { Routes, Route } from "react-router";
-import Layout from "./components/Layout";
-
-function App() {
-  return (
-    <Routes>
-      <Route path="/" element={<Layout />}>
-        <Route index element={<Home />} />
-        <Route path="about" element={<About />} />
-        <Route path="users" element={<Users />} />
-        <Route path="users/:id" element={<UserDetail />} />
-        <Route path="*" element={<NotFound />} />
-      </Route>
-    </Routes>
-  );
-}
-```
-
-```jsx
-// src/components/Layout.jsx
-import { Outlet, NavLink } from "react-router";
-
-export default function Layout() {
   return (
     <div>
-      <nav>
-        <NavLink to="/" end>Home</NavLink>
-        <NavLink to="/about">About</NavLink>
-        <NavLink to="/users">Users</NavLink>
-      </nav>
-
-      <main>
-        <Outlet />          {/* child route yahan dikhega */}
-      </main>
-
-      <footer>© 2026</footer>
+      <h3>Count: {state.count} (Step: {state.step})</h3>
+      <button onClick={() => dispatch({ type: "INCREMENT" })}>+</button>
+      <button onClick={() => dispatch({ type: "DECREMENT" })}>-</button>
+      <button onClick={() => dispatch({ type: "SET_STEP", payload: 5 })}>
+        Step 5
+      </button>
+      <button onClick={() => dispatch({ type: "RESET" })}>Reset</button>
     </div>
   );
 }
 ```
 
-### Kaise kaam karta hai?
+---
+
+## 🔼 Level 2: Sharing State Between Siblings (Lifting State Up)
+
+React mein data hamesha **Top-to-Bottom (Parent → Child)** behta hai. Agar do bhai-behen (Sibling) components ko ek hi state share karni ho, toh state ko unke **sabse kareebi common Parent** mein upar utha (lift) dete hain!
 
 ```
-URL: /about
-
-<Layout>                    ← parent, hamesha dikhta hai (navbar + footer)
-   <nav>...</nav>
-   <Outlet />   ──►  <About />   ← child, URL ke hisaab se badalta hai
-   <footer>...</footer>
-</Layout>
-```
-
-| Cheez | Matlab |
-|-------|--------|
-| **Parent `<Route element={<Layout />}>`** | Common layout |
-| **Child `<Route>`** | Parent ke andar ke pages |
-| **`<Outlet />`** | **Parent ke andar wo jagah jahan child render hota hai** (nested routing ka sabse important component) |
-| **`index`** | Parent ka **default child** (jab URL sirf `/` ho) |
-| **Child `path`** | **Relative** (bina `/` ke): `"about"` = `/about` |
-
-### Dashboard jaisa 2-level nesting
-
-```jsx
-<Route path="dashboard" element={<DashboardLayout />}>
-  <Route index element={<Overview />} />            {/* /dashboard */}
-  <Route path="profile" element={<Profile />} />    {/* /dashboard/profile */}
-  <Route path="settings" element={<Settings />} />  {/* /dashboard/settings */}
-</Route>
+        [ Parent Component ]  ◄── State yahan rakho (const [text, setText] = useState(""))
+            /          \
+   props: text     props: text & setText
+          /              \
+         ▼                ▼
+  [ PreviewBox ]     [ SearchInput ]
 ```
 
 ```jsx
-function DashboardLayout() {
+import { useState } from "react";
+
+function SearchInput({ query, onQueryChange }) {
   return (
-    <div style={{ display: "flex" }}>
-      <aside>
-        <NavLink to="/dashboard" end>Overview</NavLink>
-        <NavLink to="/dashboard/profile">Profile</NavLink>
-        <NavLink to="/dashboard/settings">Settings</NavLink>
-      </aside>
-      <section><Outlet /></section>
+    <input
+      value={query}
+      onChange={(e) => onQueryChange(e.target.value)}
+      placeholder="Type something..."
+    />
+  );
+}
+
+function PreviewBox({ query }) {
+  return <p>Live Preview: {query || "Nothing typed yet"}</p>;
+}
+
+// Common Parent
+function SearchContainer() {
+  const [query, setQuery] = useState("");
+
+  return (
+    <div>
+      <SearchInput onQueryChange="{setQuery}" query="{query}"/>
+      <PreviewBox query="{query}"/>
     </div>
   );
 }
 ```
 
-### ✅ Nested routing ke fayde
+---
 
-| Fayda | Matlab |
-|-------|--------|
-| **Layout reuse** | Navbar/footer ek baar likho |
-| **Sirf andar ka hissa update** | Sidebar/navbar dobara render nahi hote |
-| **URL structure saaf** | `/dashboard/profile` |
+## 🌐 Level 3: App-Wide State (Context API)
 
-### Pathless layout route (path ke bina)
-
-Sirf layout lagana ho, URL mein kuch add na karna ho:
+Jab state ko 4-5 levels neeche bhejna pade (**Prop Drilling** se bachne ke liye), tab React ka built-in **Context API** use karte hain — khaaskar **Theme, Auth User, aur Language** ke liye.
 
 ```jsx
-<Route element={<AuthLayout />}>
-  <Route path="login" element={<Login />} />
-  <Route path="signup" element={<Signup />} />
-</Route>
+import { createContext, useContext, useState } from "react";
+
+const ThemeContext = createContext();
+
+export function ThemeProvider({ children }) {
+  const [theme, setTheme] = useState("light");
+  const toggleTheme = () => setTheme((t) => (t === "light" ? "dark" : "light"));
+
+  return (
+    <ThemeContext.Provider theme, toggleTheme value="{{" }}>
+      {children}
+    </ThemeContext.Provider>
+  );
+}
+
+export const useTheme = () => useContext(ThemeContext);
+
+// Kisi bhi deep child component mein seedha use karo:
+function ThemeButton() {
+  const { theme, toggleTheme } = useTheme();
+  return <button onClick={toggleTheme}>Current: {theme}</button>;
+}
 ```
 
 ---
 
-# 🅱️ Part B: Newer Version (Data Router)
+## 🚀 Level 4: External Global State (`Zustand` & `Redux Toolkit`)
 
-> Slide: **Basic Setup (createBrowserRouter + RouterProvider), Link & NavLink, Dynamic Routing, Programmatic Navigation, Redirect (Navigate), Nested Routing, Fetch data before component loads**
+Jab app bada ho aur state baar-baar update ho rahi ho (jaise E-commerce Cart, Real-time filters, Notifications), tab Context API mein performance issues (extra re-renders) aa sakte hain. Yahan **Zustand** ya **Redux Toolkit** best hote hain:
 
-Newer version mein **routes ek object/array ki tarah banate hain** aur `RouterProvider` se app mein dete hain. Ye **data APIs** unlock karta hai, jaise **loaders** (data pehle fetch) aur **actions**, **errorElement**. (Docs mein ise **Data mode** kehte hain, aur v6 style ko **Declarative mode**.)
+### Option A: Zustand (Minimal, Modern & Zero Boilerplate)
 
----
-
-## B1. 🧱 Basic Setup (`createBrowserRouter` + `RouterProvider`)
-
-```jsx
-// src/main.jsx
-import React from "react";
-import ReactDOM from "react-dom/client";
-import { createBrowserRouter } from "react-router";
-import { RouterProvider } from "react-router/dom";
-
-import Home from "./pages/Home";
-import About from "./pages/About";
-import NotFound from "./pages/NotFound";
-
-const router = createBrowserRouter([
-  { path: "/", element: <Home /> },
-  { path: "/about", element: <About /> },
-  { path: "*", element: <NotFound /> },
-]);
-
-ReactDOM.createRoot(document.getElementById("root")).render(
-  <RouterProvider router={router} />
-);
+```bash
+npm install zustand
 ```
 
-### Kaise kaam karta hai?
-
-| Part | Kaam |
-|------|------|
-| **`createBrowserRouter([...])`** | Routes ki **array of objects** leta hai aur ek `router` banata hai |
-| **`{ path, element }`** | Har object ek route (v6 ke `<Route path element>` ke barabar) |
-| **`<RouterProvider router={router} />`** | Router ko app mein **render/provide** karta hai (`BrowserRouter` + `Routes` ki jagah) |
-
-> 📝 `RouterProvider` ko `react-router/dom` se import karte hain (v7/v8). `react-router-dom` (v6) mein `import { createBrowserRouter, RouterProvider } from "react-router-dom"` hi chalta tha.
-
-### v6 style se compare
-
 ```jsx
-// v6 style (JSX routes)
-<BrowserRouter>
-  <Routes>
-    <Route path="/" element={<Home />} />
-    <Route path="/about" element={<About />} />
-  </Routes>
-</BrowserRouter>
+import { create } from "zustand";
 
-// Newer (object routes)
-const router = createBrowserRouter([
-  { path: "/", element: <Home /> },
-  { path: "/about", element: <About /> },
-]);
-<RouterProvider router={router} />
+// 1. Store banao (Koi Provider wrap karne ki zaroorat nahi!)
+const useCartStore = create((set) => ({
+  items: [],
+  addItem: (product) =>
+    set((state) => ({ items: [...state.items, product] })),
+  clearCart: () => set({ items: [] }),
+}));
+
+// 2. Kisi bhi component mein seedha use karo (Sirf zaroori hissa subscribe hoga!)
+function NavbarCart() {
+  const itemCount = useCartStore((state) => state.items.length);
+  return <span>🛒 Cart ({itemCount})</span>;
+}
+
+function ProductCard({ product }) {
+  const addItem = useCartStore((state) => state.addItem);
+  return <button onClick={() => addItem(product)}>Add to Cart</button>;
+}
 ```
 
-> 💡 **Ek aur tarika:** `createRoutesFromElements` se JSX routes ko bhi data router mein use kar sakte ho, lekin object style zyada common hai.
+### Option B: Redux Toolkit (Enterprise & Structured Apps)
 
----
-
-## B2. 🔗 Link & NavLink, Dynamic Routing, useNavigate, Navigate, Nested Routing
-
-**Ye sab Part A jaise hi kaam karte hain**, bas **routes ka tarika alag hai**. `Link`, `NavLink`, `useParams`, `useNavigate`, `<Navigate>`, `<Outlet>` same hain.
+```bash
+npm install @reduxjs/toolkit react-redux
+```
 
 ```jsx
-// src/router.jsx  (routes alag file mein)
-import { createBrowserRouter, Navigate } from "react-router";
-import Layout from "./components/Layout";
-import Home from "./pages/Home";
-import About from "./pages/About";
-import Users from "./pages/Users";
-import UserDetail from "./pages/UserDetail";
-import NotFound from "./pages/NotFound";
+import { createSlice, configureStore } from "@reduxjs/toolkit";
+import { Provider, useSelector, useDispatch } from "react-redux";
 
-export const router = createBrowserRouter([
-  {
-    path: "/",
-    element: <Layout />,                       // parent (Outlet wala)
-    children: [                                // nested routes
-      { index: true, element: <Home /> },      // default child
-      { path: "about", element: <About /> },
-      { path: "users", element: <Users /> },
-      { path: "users/:id", element: <UserDetail /> },     // dynamic
-      { path: "old-about", element: <Navigate to="/about" replace /> },   // redirect
-      { path: "*", element: <NotFound /> },
-    ],
+const cartSlice = createSlice({
+  name: "cart",
+  initialState: { items: [] },
+  reducers: {
+    addItem: (state, action) => {
+      state.items.push(action.payload);
+    },
   },
-]);
-```
+});
 
-```jsx
-// src/main.jsx
-import { RouterProvider } from "react-router/dom";
-import { router } from "./router";
+const store = configureStore({ reducer: { cart: cartSlice.reducer } });
 
-ReactDOM.createRoot(document.getElementById("root")).render(
-  <RouterProvider router={router} />
-);
-```
-
-### v6 vs Newer: kaun sa part kaise likhte hain
-
-| Feature | **v6 style (JSX)** | **Newer (object)** |
-|---------|--------------------|--------------------|
-| Basic route | `<Route path="/about" element={<About />} />` | `{ path: "/about", element: <About /> }` |
-| Index route | `<Route index element={...} />` | `{ index: true, element: ... }` |
-| Nested | `<Route> ... <Route/> </Route>` (JSX andar) | **`children: [ ... ]`** |
-| Dynamic | `path="/users/:id"` | `path: "/users/:id"` (same) |
-| Redirect | `element={<Navigate to="/x" />}` | `element: <Navigate to="/x" />` (same) |
-| 404 | `path="*"` | `path: "*"` (same) |
-| `Link`, `NavLink`, `useNavigate`, `useParams`, `Outlet` | Same | **Same** |
-
-### Layout (same as before)
-
-```jsx
-// Layout.jsx
-import { Outlet, NavLink } from "react-router";
-
-export default function Layout() {
-  return (
-    <>
-      <nav>
-        <NavLink to="/" end>Home</NavLink>
-        <NavLink to="/about">About</NavLink>
-        <NavLink to="/users">Users</NavLink>
-      </nav>
-      <Outlet />
-    </>
-  );
-}
+// Component mein:
+// const count = useSelector((state) => state.cart.items.length);
+// dispatch(cartSlice.actions.addItem(product));
 ```
 
 ---
 
-## B3. ⚡ Fetch data before component loads (Loader)
+## 📡 Server State vs Client State (`TanStack Query / React Query`)
 
-> Ye newer version ka **sabse bada fayda** hai: **component render hone se pehle** data fetch ho jaata hai.
+Modern React mein ek bahut bada shift aaya hai: **Backend API se aane wale data ko Redux ya Context mein store karna zaroori nahi hai!**
 
-### Purana tarika (`useEffect`) ka problem
-
-```jsx
-function Users() {
-  const [users, setUsers] = useState([]);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    fetch("/api/users").then(r => r.json()).then(d => { setUsers(d); setLoading(false); });
-  }, []);
-
-  if (loading) return <p>Loading...</p>;
-  return <ul>...</ul>;
-}
-```
-
-| Problem | Matlab |
-|---------|--------|
-| **Pehle component render, phir fetch** | Pehle khaali/loading screen dikhti hai |
-| **Loading state haath se** | `useState` + `useEffect` + loading + error |
-| **Waterfall** | Page load → component → fetch → data (dheere) |
-
-### ✅ Loader ka tarika
-
-```jsx
-// src/pages/Users.jsx
-import { useLoaderData, Link } from "react-router";
-
-// 1. Loader: component se PEHLE chalta hai
-export async function usersLoader() {
-  const res = await fetch("https://jsonplaceholder.typicode.com/users");
-  if (!res.ok) throw new Response("Failed to load users", { status: res.status });
-  return res.json();
-}
-
-// 2. Component: data seedha mil jaata hai
-export default function Users() {
-  const users = useLoaderData();
-
-  return (
-    <ul>
-      {users.map(u => (
-        <li key={u.id}><Link to={`/users/${u.id}`}>{u.name}</Link></li>
-      ))}
-    </ul>
-  );
-}
-```
-
-```jsx
-// router.jsx
-import Users, { usersLoader } from "./pages/Users";
-
-{ path: "users", element: <Users />, loader: usersLoader }
-```
-
-### Kaise kaam karta hai?
-
-```
-User "/users" par click karta hai
-        │
-        ▼
-Router: loader chalta hai  (data fetch)      ← component abhi render NAHI hua
-        │
-        ▼
-Data aa gaya
-        │
-        ▼
-<Users /> render hota hai, useLoaderData() se data ready ✅
-```
-
-| Part | Kaam |
-|------|------|
-| **`loader`** | Route ka function jo **component se pehle** chalta hai |
-| **`useLoaderData()`** | Loader ne jo return kiya, wo component mein milta hai |
-| **Koi `useEffect` / `useState` nahi** | Loading/data state ki zaroorat nahi |
-
-### Dynamic route ke saath loader (`params`)
-
-```jsx
-// UserDetail.jsx
-import { useLoaderData } from "react-router";
-
-export async function userLoader({ params }) {
-  const res = await fetch(`https://jsonplaceholder.typicode.com/users/${params.id}`);
-  if (!res.ok) throw new Response("User not found", { status: 404 });
-  return res.json();
-}
-
-export default function UserDetail() {
-  const user = useLoaderData();
-  return <h1>{user.name}</h1>;
-}
-```
-
-```jsx
-{ path: "users/:id", element: <UserDetail />, loader: userLoader }
-```
-
-- Loader ko ek object milta hai: `{ params, request }`.
-- **`params.id`** URL ke `:id` ka value (jaise `useParams` ka).
-
-### Error handle karna: `errorElement`
-
-Loader mein error aaye (ya `throw`) toh `errorElement` dikhta hai:
-
-```jsx
-import { useRouteError, isRouteErrorResponse } from "react-router";
-
-function ErrorPage() {
-  const error = useRouteError();
-
-  if (isRouteErrorResponse(error)) {
-    return <h1>{error.status}: {error.data}</h1>;       // thrown Response
-  }
-  return <h1>Something went wrong: {error.message}</h1>;
-}
-```
-
-```jsx
-{
-  path: "users/:id",
-  element: <UserDetail />,
-  loader: userLoader,
-  errorElement: <ErrorPage />,
-}
-```
-
-### Loading UI: `useNavigation`
-
-Loader chalte waqt (data aane tak) purana page dikhta rehta hai. Loading indicator ke liye:
-
-```jsx
-import { useNavigation, Outlet } from "react-router";
-
-function Layout() {
-  const navigation = useNavigation();
-  const isLoading = navigation.state === "loading";
-
-  return (
-    <>
-      <nav>...</nav>
-      {isLoading && <p>Loading...</p>}
-      <Outlet />
-    </>
-  );
-}
-```
-
-| `navigation.state` | Matlab |
-|--------------------|--------|
-| `"idle"` | Kuch nahi ho raha |
-| `"loading"` | Loader chal raha hai |
-| `"submitting"` | Form action chal raha hai |
-
-### 🆚 useEffect vs Loader
-
-| | **`useEffect` + fetch** | **`loader`** |
-|---|--------------------------|--------------|
-| Fetch kab | **Render ke baad** | **Render se pehle** (navigation ke saath) |
-| Loading/error state | Haath se | Router sambhalta hai (`errorElement`, `useNavigation`) |
-| Code | Zyada (`useState`, `useEffect`) | Kam (`useLoaderData`) |
-| Availability | Har router | **Sirf data router** (`createBrowserRouter`) |
-| Kab best | Chhote/component-level fetch | Page-level data |
-
-> 📝 Roadmap ke hisaab se aage **React Query** aur **TanStack Router** bhi aayenge, jo isi tarah ka data-fetching/routing ka behtar control dete hain.
+* **Client State:** Jo browser mein banta hai (Modal open, Dark mode, Selected tab) → `useState` / `Zustand` / `Redux`.
+* **Server State:** Jo database/API se aata hai (Users list, Products, Orders) → **TanStack Query (React Query)** ya **RTK Query**. Ye caching, background refetching, loading, aur error states khud sambhalta hai!
 
 ---
 
-## 6. ⚖️ v6 style vs Newer Version (Comparison)
+## 🧭 Decision Matrix: Kab Kaunsa Tool Use Karein?
 
-| | **v6 style** (`BrowserRouter`) | **Newer** (`createBrowserRouter`) |
-|---|--------------------------------|-------------------------------------|
-| Setup | `<BrowserRouter><Routes><Route/>...` | `createBrowserRouter([...])` + `<RouterProvider>` |
-| Routes ka format | **JSX** | **Object array** (JSX bhi chal sakta hai) |
-| Data fetching | `useEffect` | **`loader`** (render se pehle) |
-| Form submit handling | Haath se | **`action`** (data API) |
-| Error handling | Error Boundary | **`errorElement`** |
-| Loading state | Haath se | `useNavigation` |
-| Seekhna | Aasaan, shuru ke liye achha | Thoda zyada, lekin powerful |
-| `Link`, `useParams`, `useNavigate`, `Outlet` | ✅ | ✅ (same) |
-
-### 🎯 Kab kya?
-
-| Situation | Choice |
-|-----------|--------|
-| Seekh rahe ho / chhota app | v6 style (`BrowserRouter`) |
-| Bada app, page-level data, error pages | **Newer (data router)** |
-| Naya project | **Newer** (docs bhi isi ko recommend karte hain) |
-
-> 💡 **Ek line mein:** Dono mein **routing ka concept same** hai. Newer version mein bas **routes ka setup alag** aur **loader/action/errorElement** extra milte hain.
+| Scenario / Zaroorat | Best Tool | Kyun? |
+| :--- | :--- | :--- |
+| Sirf **1 component** ka data (form input, toggle) | **`useState`** | Sabse simple aur fast |
+| Ek component mein **complex state logic** | **`useReducer`** | Saare state transitions ek clean reducer function mein rehte hain |
+| **2-3 nearby components** ko data share karna | **Lifting State Up + Props** | Extra abstraction ki zaroorat nahi |
+| **Low-frequency global data** (Theme, Auth, Language) | **Context API** | Built-in React, koi external package nahi |
+| **Medium/Large apps** mein frequent global updates | **Zustand** | Zero boilerplate, no `<Provider>` hell, fast selective re-renders |
+| **Large enterprise team** + strict structure + DevTools | **Redux Toolkit (RTK)** | Predictable architecture, middleware, time-travel debugging |
+| **API Data Fetching & Caching** | **TanStack Query / RTK Query** | Caching, deduplication, auto-refetch built-in milta hai |
 
 ---
 
-## 🧪 Mini Project: Blog App Routes
+## 💡 Tips & Best Practices
 
-Sab concepts ek saath (data router + nested + dynamic + loader + redirect + 404):
-
-```jsx
-// router.jsx
-import { createBrowserRouter, Navigate } from "react-router";
-import Layout from "./components/Layout";
-import Home from "./pages/Home";
-import Posts, { postsLoader } from "./pages/Posts";
-import PostDetail, { postLoader } from "./pages/PostDetail";
-import ErrorPage from "./pages/ErrorPage";
-import NotFound from "./pages/NotFound";
-
-export const router = createBrowserRouter([
-  {
-    path: "/",
-    element: <Layout />,
-    errorElement: <ErrorPage />,
-    children: [
-      { index: true, element: <Home /> },
-      { path: "posts", element: <Posts />, loader: postsLoader },
-      { path: "posts/:id", element: <PostDetail />, loader: postLoader },
-      { path: "blog", element: <Navigate to="/posts" replace /> },
-      { path: "*", element: <NotFound /> },
-    ],
-  },
-]);
-```
-
-```jsx
-// pages/Posts.jsx
-import { Link, useLoaderData } from "react-router";
-
-export async function postsLoader() {
-  const res = await fetch("https://jsonplaceholder.typicode.com/posts?_limit=10");
-  return res.json();
-}
-
-export default function Posts() {
-  const posts = useLoaderData();
-  return (
-    <ul>
-      {posts.map(p => (
-        <li key={p.id}><Link to={`/posts/${p.id}`}>{p.title}</Link></li>
-      ))}
-    </ul>
-  );
-}
-```
-
-```jsx
-// pages/PostDetail.jsx
-import { useLoaderData, useNavigate } from "react-router";
-
-export async function postLoader({ params }) {
-  const res = await fetch(`https://jsonplaceholder.typicode.com/posts/${params.id}`);
-  if (!res.ok) throw new Response("Post not found", { status: 404 });
-  return res.json();
-}
-
-export default function PostDetail() {
-  const post = useLoaderData();
-  const navigate = useNavigate();
-
-  return (
-    <article>
-      <h1>{post.title}</h1>
-      <p>{post.body}</p>
-      <button onClick={() => navigate(-1)}>← Back</button>
-    </article>
-  );
-}
-```
-
-### Is project mein kya-kya use hua?
-
-| Concept | Kahan |
-|---------|-------|
-| `createBrowserRouter` + `RouterProvider` | Setup |
-| **Nested routing** | `children` + `<Outlet />` (Layout) |
-| **Index route** | `{ index: true, element: <Home /> }` |
-| **Dynamic routing** | `posts/:id` |
-| **Loader** | `postsLoader`, `postLoader` |
-| **`useLoaderData`** | Posts, PostDetail |
-| **`params`** | `postLoader({ params })` |
-| **`errorElement`** | Layout par (loader error pakadne ke liye) |
-| **`<Navigate>` redirect** | `/blog` → `/posts` |
-| **`useNavigate`** | Back button (`navigate(-1)`) |
-| **404** | `path: "*"` |
-| **`Link`** | Post list se detail |
+| # | Tip | Detail |
+| :--- | :--- | :--- |
+| **1** | **Derived State mat banao** | Agar koi value existing state se calculate ho sakti hai (jaise `totalPrice = items.reduce(...)` ya `fullName = first + last`), toh uske liye alag `useState` mat banao — seedha render ke dauran calculate karo! |
+| **2** | **State ko jitna ho sake Local rakho** | Har cheez ko global store (Redux/Context) mein mat daalo. Pehle local rakho, jab doosre components ko zaroorat pade tabhi upar uthao. |
+| **3** | **State ko Immutable tarah update karo** | Array ya Object state ko directly mutate (`arr.push()`, `obj.name = "x"`) mat karo — hamesha copy banao (`[...arr, newItem]`, `{ ...obj, name: "x" }`). |
+| **4** | **URL State ka bhi use karo** | Search filters, active tabs, aur pagination (`?page=2&sort=asc`) ko React state ki jagah URL Search Params (`useSearchParams`) mein rakho taaki link share karne par wahi view khule! |
 
 ---
 
 ## ⚠️ Common Mistakes
 
 | ❌ Galat | ✅ Sahi | Kyun? |
-|---------|--------|-------|
-| `<Route path="/about" component={About} />` | `element={<About />}` | v6+ mein `element` + JSX |
-| `<Route>` ko `<Routes>` ke bahar likhna | `<Routes>` ke andar | `Routes` container zaroori hai |
-| `<BrowserRouter>` na lagana | App ko wrap karo | Bina uske `Link`, `Routes` error denge |
-| `<a href="/about">` internal link ke liye | `<Link to="/about">` | `<a>` poora page reload karta hai |
-| `<Link href="/about">` | `<Link to="/about">` | Prop ka naam `to` hai |
-| `NavLink to="/"` bina `end` | `NavLink to="/" end` | Home hamesha active dikhega |
-| Nested route mein parent mein `<Outlet />` bhoolna | Layout mein `<Outlet />` lagao | Child kahin render nahi hoga |
-| Child path mein `/` lagana (`path="/about"` nested mein) | `path="about"` (relative) | Nested paths relative hote hain |
-| `useParams` se number samajhna | `Number(id)` | Params hamesha string |
-| `useParams` jab route mein `:id` nahi | Path mein `:id` do | `undefined` milega |
-| Render ke dauran `navigate("/x")` call | `<Navigate to="/x" />` ya event/`useEffect` mein | Render mein side effect galat hai |
-| `window.location.href = "/x"` se navigate | `navigate("/x")` | Poora reload hota hai |
-| `loader` mein hooks (`useParams`) use karna | `loader({ params })` ke arguments | Loader component nahi hai |
-| `useLoaderData` jab route par `loader` nahi | Route object mein `loader` do | `undefined` milega |
-| `createBrowserRouter` ke saath `<BrowserRouter>` bhi lagana | Sirf `<RouterProvider>` | Dono saath nahi |
-| 404 route (`*`) na rakhna | `path="*"` | Galat URL par khaali screen |
-| Naye React 19 / v8 project mein `react-router-dom` install | `react-router` (+ `react-router/dom`) | v8 mein `react-router-dom` remove ho gaya |
-| Tutorial ka version dekhe bina copy karna | Pehle version check karo | v5/v6/v7/v8 mein imports/API alag |
+| :--- | :--- | :--- |
+| `items.push(newItem); setItems(items);` | `setItems([...items, newItem]);` | Same array reference hone par React ko lagta hai state badli hi nahi, aur UI re-render nahi hota! |
+| Derived value ke liye extra `useState` + `useEffect` lagana | Render ke andar directly variable calculate karna:<br>`const count = items.length;` | Extra state aur `useEffect` se faltu double renders aur sync bugs aate hain. |
+| `setCount(count + 1)` ko ek function mein 3 baar likhna | `setCount(prev => prev + 1)` use karna | React state updates ko batch karta hai; `count` purani snapshot value hi pakde rakhta hai. |
+| Har chhote project mein shuru se Redux thop dena | `useState` → Context / Zustand se shuru karna | Chhote app mein Redux lagane se bina wajah complexity aur boilerplate badhta hai. |
+| State update ke turant baad next line mein `console.log(state)` check karna | `useEffect` mein dekho ya naya variable print karo | `setState` asynchronous hota hai; turant next line par purani value hi dikhegi. |
 
 ---
 
 ## 🎯 Interview Questions
 
-### Q1. What is React Router and why do we need it?
+### Q1. What is State in React, and how is it different from Props?
+**✅ Answer:**
+* **State** is internal, mutable data managed *within* a component that triggers a re-render when updated.
+* **Props** (Properties) are external, read-only (immutable) data passed *into* a component from its parent.
 
-**✅ Answer**
-- React Router is a **client-side routing library** for building **Single Page Applications**.
-- It lets users **navigate between "pages" without a full page refresh**; only the **necessary components update**, improving **performance and UX**.
-- It maps **URLs to components** and keeps the **browser history** in sync.
-
-**🗣️ Hinglish Explanation**
-React app mein asal mein ek hi HTML page hota hai. React Router URL dekhkar decide karta hai ki kaunsa component dikhana hai, aur page ko reload kiye bina badal deta hai. Isse app fast lagti hai aur state bachi rehti hai.
+**🗣️ Hinglish Explanation:**
+State component ki apni andaruni memory hoti hai jise component khud badal sakta hai, aur badalne par UI re-render hota hai. Props bahar (parent) se aane wala data hota hai jo read-only hota hai — child component props ko directly modify nahi kar sakta.
 
 ---
 
-### Q2. What is the difference between `Link` and `<a>`? And `Link` vs `NavLink`?
+### Q2. What is "Lifting State Up" in React?
+**✅ Answer:**
+* When two or more sibling components need to share and sync the same data, we move (lift) the state out of the individual components up to their closest common ancestor component, and pass the state and updater functions down via props.
 
-**✅ Answer**
-- `<a href>` triggers a **full page reload**; `<Link to>` navigates **client-side** without reloading.
-- `NavLink` is a `Link` that knows whether it is **active** (`isActive`, automatic `active` class), useful for **navbars**. Use the **`end`** prop for the root `/` link.
-
-**🗣️ Hinglish Explanation**
-`<a>` click karne par poora page reload hota hai. `<Link>` sirf URL badalta hai aur React component swap karta hai. `NavLink` bhi Link hi hai, par ye bata deta hai ki current URL se match kar raha hai ya nahi, toh navbar mein active link highlight kar sakte ho.
+**🗣️ Hinglish Explanation:**
+Jab do sibling components ko ek hi state share karni hoti hai, toh hum us state ko un dono ke common parent component mein rakh dete hain aur props ke zariye dono ko pass kar dete hain. Ise "Lifting State Up" kehte hain.
 
 ---
 
-### Q3. How do you create dynamic routes and read the parameter?
+### Q3. Why shouldn't you mutate state directly in React (e.g., `state.push()` or `obj.key = val`)?
+**✅ Answer:**
+* React uses shallow reference comparison (`Object.is`) to detect state changes.
+* If you mutate an object or array in place, its memory reference stays identical, so React skips re-rendering the component and causes subtle UI sync bugs.
 
-**✅ Answer**
-- Define the path with **`:param`**, e.g. `/users/:id`.
-- Read it with the **`useParams()`** hook, which returns an object like `{ id: "42" }`.
-- Param values are always **strings**.
-- For query strings (`?page=2`) use **`useSearchParams()`**.
-
-**🗣️ Hinglish Explanation**
-Jab URL ka ek hissa badalta rehta ho (jaise user id), path mein `:id` likhte hain. Component mein `useParams()` se wo value mil jaati hai. Dhyan rahe ki value hamesha string hoti hai, number chahiye toh `Number(id)` karo.
+**🗣️ Hinglish Explanation:**
+React purani aur nayi state ka memory reference check karta hai. Agar tum array mein `.push()` karke wahi purana array `setState` mein doge, toh reference same rahega aur React UI ko re-render hi nahi karega! Isliye hamesha spread operator (`...`) se naya array/object banakar update karte hain.
 
 ---
 
-### Q4. What is the difference between `useNavigate` and `<Navigate>`?
+### Q4. How do you choose between Context API, Zustand, and Redux Toolkit?
+**✅ Answer:**
+* **Context API:** Best for low-frequency global updates (Theme, Auth, Locale) with zero extra dependencies.
+* **Zustand:** Best for small-to-large apps needing fast, frequent global state updates without boilerplate or Provider wrappers.
+* **Redux Toolkit:** Best for large-scale enterprise apps requiring strict conventions, middleware, predictable state transitions, and advanced Redux DevTools debugging.
 
-**✅ Answer**
-- **`useNavigate()`** is a **hook** returning a function; use it for **imperative navigation** after events (login click, form submit).
-- **`<Navigate>`** is a **component** that **redirects when rendered**; use it for **conditional redirects** like **protected routes**.
-- `{ replace: true }` replaces the current history entry; `navigate(-1)` goes back.
-
-**🗣️ Hinglish Explanation**
-`useNavigate` code ke andar (button click, form submit ke baad) navigate karne ke liye hai. `<Navigate>` ek component hai jo render hote hi redirect kar deta hai, jaise login nahi hai toh `/login` par bhejna. Render ke beech mein seedha `navigate()` call karna galat hai.
-
----
-
-### Q5. What is nested routing and what does `<Outlet />` do?
-
-**✅ Answer**
-- Nested routing means **routes inside routes**: a parent route with a **shared layout** and **child routes** for inner content.
-- **`<Outlet />`** marks **where the matched child route is rendered** inside the parent.
-- `index` routes are the **default child**; child paths are **relative**.
-
-**🗣️ Hinglish Explanation**
-Nested routing mein parent route ek common layout (navbar, sidebar) deta hai aur child routes uske andar badalte hain. Parent ke andar `<Outlet />` wahi jagah hai jahan child page dikhta hai. Isse layout baar-baar nahi likhna padta.
-
----
-
-### Q6. What is the difference between `BrowserRouter` and `createBrowserRouter`?
-
-**✅ Answer**
-- **`BrowserRouter`** (with `Routes`/`Route`) is the **component-based** router; simple, JSX routes.
-- **`createBrowserRouter`** + **`RouterProvider`** is the **data router**: routes are defined as **objects** and unlock **loaders, actions, `errorElement`, `useNavigation`**.
-- Both support `Link`, `useParams`, `useNavigate`, nested routes.
-
-**🗣️ Hinglish Explanation**
-`BrowserRouter` seedha aur simple hai, routes JSX mein likhte hain. `createBrowserRouter` newer tarika hai jisme routes object array mein hote hain aur `RouterProvider` se chalte hain. Iske fayde: loaders se component se pehle data fetch, actions, aur `errorElement` jaise features.
-
----
-
-### Q7. What is a `loader` and why use it instead of `useEffect`?
-
-**✅ Answer**
-- A **`loader`** is a function on a route that runs **before the route component renders** (during navigation) and returns data accessed via **`useLoaderData()`**.
-- Benefits: **no render-then-fetch waterfall**, **less state boilerplate** (no manual `useState`/`useEffect`/loading), built-in **error handling** (`errorElement`) and loading info (`useNavigation`).
-- It is available only with **data routers** (`createBrowserRouter`).
-
-**🗣️ Hinglish Explanation**
-Loader ek function hai jo route ka component render hone se pehle chalta hai aur data le aata hai. Component mein `useLoaderData()` se wo data seedha mil jaata hai. `useEffect` mein pehle component render hota hai, phir fetch, isliye loading state haath se banani padti hai. Loader mein ye sab router sambhalta hai.
-
----
-
-### Q8. How do you protect a route (authentication) in React Router?
-
-**✅ Answer**
-- Create a **wrapper component** (`ProtectedRoute`) that checks authentication.
-- If **not authenticated**, return **`<Navigate to="/login" replace />`**; else render **`children`** (or `<Outlet />` for a layout route).
-- In a data router, the same check can also be done in a **`loader`** by throwing a `redirect("/login")`.
-
-**🗣️ Hinglish Explanation**
-Ek `ProtectedRoute` component banate hain jo check karta hai ki user logged in hai ya nahi. Nahi hai toh `<Navigate to="/login" />` se login par bhej dete hain, hai toh andar ka page dikha dete hain. `replace` isliye lagate hain ki back dabane par user dobara protected page par na aa jaaye.
-
----
-
-### Q9. How do you handle a 404 page?
-
-**✅ Answer**
-- Add a **catch-all route `path="*"`** pointing to a **NotFound** component.
-- It matches any URL that no other route matched.
-
-**🗣️ Hinglish Explanation**
-Sabse neeche `path="*"` wala route likhte hain, jo koi bhi aisa URL pakad leta hai jo baaki routes se match nahi hua, aur wahan "404 Page Not Found" dikha dete hain.
-
----
-
-### Q10. How did the packages change from v6 to v7/v8?
-
-**✅ Answer**
-- **v6:** everything came from **`react-router-dom`**.
-- **v7:** **`react-router`** became the main package; `react-router-dom` stayed as a **compatibility re-export**.
-- **v8:** **`react-router-dom` was removed**; import common APIs from **`react-router`** and DOM-specific ones like `RouterProvider` from **`react-router/dom`**.
-- The **routing concepts and most APIs stayed the same**.
-
-**🗣️ Hinglish Explanation**
-v6 mein sab `react-router-dom` se aata tha. v7 mein main package `react-router` ban gaya (`react-router-dom` bas purane code ke liye bacha tha). v8 mein `react-router-dom` hata diya gaya, ab `react-router` aur `RouterProvider` ke liye `react-router/dom` se import karte hain. Concepts same hain, bas import ka path badla.
+**🗣️ Hinglish Explanation:**
+Agar sirf Theme ya Logged-in user share karna hai toh built-in Context API best hai. Agar app mein state baar-baar update hoti hai (jaise Cart ya live filters) aur kam code likhna hai toh Zustand best hai. Aur agar bahut bada enterprise project hai jahan strict structure, middleware, aur DevTools debugging chahiye toh Redux Toolkit use karte hain.
 
 ---
 
 ## ✅ Revision Checklist
 
-- [ ] React Router kya hai aur SPA mein kyun chahiye, pata hai
-- [ ] `Link` vs `<a>` aur `Link` vs `NavLink` ka fark clear hai
-- [ ] `BrowserRouter` + `Routes` + `Route` se basic setup kar sakte ho
-- [ ] `element={<About />}` (JSX) aur `path="*"` (404) pata hai
-- [ ] `NavLink` ka `isActive` aur `end` prop samajh aaya
-- [ ] Dynamic routes (`:id`) aur `useParams` (string value) aate hain
-- [ ] `useSearchParams` se query string padh sakte ho
-- [ ] `useNavigate` ke options (`-1`, `replace`, `state`) yaad hain
-- [ ] `<Navigate>` aur protected route bana sakte ho
-- [ ] Nested routing, `Outlet`, `index` route samajh aaye
-- [ ] `createBrowserRouter` + `RouterProvider` se setup kar sakte ho
-- [ ] `loader` + `useLoaderData` + `errorElement` ka use aata hai
-- [ ] v6 style vs Newer version ka fark bata sakte ho
-- [ ] v6/v7/v8 mein package aur import changes pata hain
+- [ ] State aur Props mein kya fark hai, clear hai
+- [ ] `useState` (functional updates `prev => ...` ke saath) aur `useReducer` kab use karein, pata hai
+- [ ] Siblings ke beech state share karne ke liye **Lifting State Up** kar sakte ho
+- [ ] Prop Drilling ko **Context API** se kaise solve karte hain, aata hai
+- [ ] Global state libraries (**Zustand** aur **Redux Toolkit**) kab aur kyun use hoti hain, clear hai
+- [ ] Derived state kya hoti hai aur uske liye alag `useState` kyun nahi banate, yaad hai
+- [ ] Immutability (`...` spread operator) kyun zaroori hai, interview mein explain kar sakte ho
 
 ---
 
-⭐ Happy Coding!
+⭐ **Happy Coding!**
