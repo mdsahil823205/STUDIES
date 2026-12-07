@@ -1,8 +1,10 @@
 import React from 'react'
-
+import Card from "./components/Card"
 const App = () => {
   return (
-    <div>state management</div>
+    <div>useMemo
+      <div><Card /></div>
+    </div>
   )
 }
 
