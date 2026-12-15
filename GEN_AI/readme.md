@@ -20,11 +20,11 @@ Ye repository **Generative AI (GenAI)** ko bilkul **zero se lekar ek real-world 
 
 | Day / Chapter | Folder / File | Video Timestamp | Core Topics Covered |
 | :--- | :--- | :--- | :--- |
-| **DAY-1** | [`DAY-1 (genai-and-llm-internals)`](./DAY-1%20(genai-and-llm-internals)/README.md) | `00:02:45 – 00:20:22` | What is GenAI, Next-Token Prediction, Neural Networks, Parameters (27B vs 120B), LLM Platform vs Model, 5-Step BTS Pipeline (Tokenization, Transformer, Sampling, Probability, Appending) |
-| **DAY-2** | [`DAY-2 (running-llms-and-langchain)`](./DAY-2%20(running-llms-and-langchain)/README.md) | `00:20:23 – 01:05:45` | 3 Ways to Run LLMs (Local `Ollama`, Cloud Hosting, `Groq` API), Node.js + LangChain Setup, `.invoke()`, Interactive CLI Loop (`readline/promises`), `.stream()`, Why LLMs Have No Memory |
-| **DAY-3** | [`DAY-3 (prompt-engineering-and-tokens)`](./DAY-3%20(prompt-engineering-and-tokens)/README.md) | `01:05:46 – 01:30:55` | Request vs Structured Prompt, Role Prompting (`System` & `User`), Sub-word Tokenization, Token-to-Word Ratio, Context Window Limits, Memory Flushing, `Temperature`, `Top-P`, `Top-K` |
-| **DAY-4** | [`DAY-4 (rag-embeddings-and-vectordb)`](./DAY-4%20(rag-embeddings-and-vectordb)/README.md) | `01:30:56 – 01:55:37` | Why RAG (Confidential & Live Data), Retrieval-Augmented-Generation Flow, Text Chunking, Vector Embeddings, Cosine Similarity & Vector Databases (`Pinecone`) |
-| **DAY-5** | [`DAY-5 (end-to-end-rag-project)`](./DAY-5%20(end-to-end-rag-project)/README.md) | `01:55:38 – 02:51:26` | Full RAG Project (`NovaByte HR Policy Bot`): Pinecone Index Setup, `PDFLoader`, `RecursiveCharacterTextSplitter`, `PineconeStore`, `similaritySearch` & Grounded Prompts |
+| **DAY-1** | [`DAY-1 (genai-and-llm-internals)`](./DAY-1%20(genai-and-llm-internals)/readme.md) | `00:02:45 – 00:20:22` | What is GenAI, Next-Token Prediction, Neural Networks, Parameters (27B vs 120B), LLM Platform vs Model, 5-Step BTS Pipeline (Tokenization, Transformer, Sampling, Probability, Appending) |
+| **DAY-2** | [`DAY-2 (running-llms-and-langchain)`](./DAY-2%20(running-llms-and-langchain)/readme.md) | `00:20:23 – 01:05:45` | 3 Ways to Run LLMs (Local `Ollama`, Cloud Hosting, `Groq` API), Node.js + LangChain Setup, `.invoke()`, Interactive CLI Loop (`readline/promises`), `.stream()`, Why LLMs Have No Memory |
+| **DAY-3** | [`DAY-3 (prompt-engineering-and-tokens)`](./DAY-3%20(prompt-engineering-and-tokens)/readme.md) | `01:05:46 – 01:30:55` | Request vs Structured Prompt, Role Prompting (`System` & `User`), Sub-word Tokenization, Token-to-Word Ratio, Context Window Limits, Memory Flushing, `Temperature`, `Top-P`, `Top-K` |
+| **DAY-4** | [`DAY-4 (rag-embeddings-and-vectordb)`](./DAY-4%20(rag-embeddings-and-vectordb)/readme.md) | `01:30:56 – 01:55:37` | Why RAG (Confidential & Live Data), Retrieval-Augmented-Generation Flow, Text Chunking, Vector Embeddings, Cosine Similarity & Vector Databases (`Pinecone`) |
+| **DAY-5** | [`DAY-5 (end-to-end-rag-project)`](./DAY-5%20(end-to-end-rag-project)/readme.md) | `01:55:38 – 02:51:26` | Full RAG Project (`NovaByte HR Policy Bot`): Pinecone Index Setup, `PDFLoader`, `RecursiveCharacterTextSplitter`, `PineconeStore`, `similaritySearch` & Grounded Prompts |
 
 ---
 
