@@ -1,102 +1,99 @@
-# 🤖 Generative AI & RAG Mastery — 5-Day Complete Guide (Node.js + LangChain)
+# 🤖 Complete Agentic AI Mastery — 5-Day Zero-to-Advanced Guide (JavaScript / Node.js)
 
-Ye repository **Generative AI (GenAI)** ko bilkul **zero se lekar ek real-world RAG (Retrieval-Augmented Generation) project** tak 5 structured days/chapters mein cover karti hai. Har chapter ko is tarah banaya gaya hai ki koi bhi beginner bina kisi prior AI/ML background ke concepts ko deeply samajh sake aur technical interviews ke liye bhi taiyar ho sake.
-
-> 📺 **Course Reference:** [Generative AI Full Course for Beginners — Sheryians Coding School](https://www.youtube.com/watch?v=DN6pcIoW1qA)
+Ye repository **Generative AI se lekar Advanced Agentic AI Engineering** tak ka complete, structured 5-Day roadmap hai. Har chapter ko bilkul scratch se is tarah design kiya gaya hai ki koi bhi JavaScript / Node.js developer bina kisi prior AI/ML background ke concepts ko deeply samajh sake, real Express.js APIs build kar sake, aur technical interviews ke liye taiyar ho sake.
 
 ---
 
 ## 🎯 Is Repository Mein Kya Seekhenge?
 
-- **DAY-1 — GenAI & LLM Internals:** Generative AI kya hai, Large Language Models (LLMs), Neural Networks, Parameters, aur Tokenization → Transformer → Sampling pipeline.
-- **DAY-2 — Running LLMs & Node.js Integration:** Local (`Ollama`), Cloud Hosting (`AWS`/`GCP`/`Azure`), aur Inference APIs (`Groq`), plus Node.js + LangChain setup (`.invoke()`, CLI chat loop, `.stream()`, aur Statelessness).
-- **DAY-3 — Prompt Engineering, Tokens & Context Window:** System vs User roles, Sub-word Tokenization, Pricing, Context Window limits, Memory flushing, aur `Temperature` / `Top-P` / `Top-K`.
-- **DAY-4 — RAG, Embeddings & Vector Databases:** Private/updated data par AI ko ground karna, Chunking, Vector Embeddings (`1024` dimensions), Cosine Similarity, aur **Pinecone Vector DB**.
-- **DAY-5 — Capstone RAG Project (`NovaByte HR Bot`):** Complete end-to-end Node.js app jo PDF documents (`PDFLoader`, `RecursiveCharacterTextSplitter`) ko ingest karke accurate, context-grounded answers deta hai.
+* **DAY-1 — AI, GenAI & LLM Foundations + LangChain.js:** AI vs GenAI, Large Language Models (LLMs), Tokenization, Context & Context Window, Gemini SDK vs LangChain.js integration, Streaming responses, Parameters (`temperature`, `maxOutputTokens`), aur Message Roles (`System` vs `Human`).
+* **DAY-2 — AI Agents, Tool Calling & LangGraph:** AI Agents vs simple LLMs, Built-in Tools (**Tavily Search**) & Custom Tools with **Zod** schema validation, `createAgent` vs **LangGraph** (Custom State, Nodes, Edges, aur Conditional Edges).
+* **DAY-3 — Agent Memory & Human-in-the-Loop (HITL):** Short-Term vs Long-Term Memory, Checkpointers (`MemorySaver` & **MongoDB Checkpointer** with `thread_id`), aur **Human-in-the-Loop** workflows (`interrupt` & `Command` for sensitive actions).
+* **DAY-4 — RAG (Retrieval-Augmented Generation) & Vector Databases:** Why RAG solves Context Window & Cost limits, Document Chunking & Overlap, Vector Embeddings, **Qdrant Cloud Vector DB**, Similarity Search, aur Express RAG API.
+* **DAY-5 — Model Context Protocol (MCP):** MCP Architecture (**Host, Client, Server**), Tools, Resources, Prompts, `stdio` Transport, aur apna khud ka **MCP Server + MCP Client** build karna.
 
 ---
 
-## 🗺️ 5-Day Course Roadmap
+## 🗺️ 5-Day Agentic AI Course Roadmap
 
-| Day / Chapter | Folder / File | Video Timestamp | Core Topics Covered |
-| :--- | :--- | :--- | :--- |
-| **DAY-1** | [`DAY-1 (genai-and-llm-internals)`](./DAY-1%20(genai-and-llm-internals)/readme.md) | `00:02:45 – 00:20:22` | What is GenAI, Next-Token Prediction, Neural Networks, Parameters (27B vs 120B), LLM Platform vs Model, 5-Step BTS Pipeline (Tokenization, Transformer, Sampling, Probability, Appending) |
-| **DAY-2** | [`DAY-2 (running-llms-and-langchain)`](./DAY-2%20(running-llms-and-langchain)/readme.md) | `00:20:23 – 01:05:45` | 3 Ways to Run LLMs (Local `Ollama`, Cloud Hosting, `Groq` API), Node.js + LangChain Setup, `.invoke()`, Interactive CLI Loop (`readline/promises`), `.stream()`, Why LLMs Have No Memory |
-| **DAY-3** | [`DAY-3 (prompt-engineering-and-tokens)`](./DAY-3%20(prompt-engineering-and-tokens)/readme.md) | `01:05:46 – 01:30:55` | Request vs Structured Prompt, Role Prompting (`System` & `User`), Sub-word Tokenization, Token-to-Word Ratio, Context Window Limits, Memory Flushing, `Temperature`, `Top-P`, `Top-K` |
-| **DAY-4** | [`DAY-4 (rag-embeddings-and-vectordb)`](./DAY-4%20(rag-embeddings-and-vectordb)/readme.md) | `01:30:56 – 01:55:37` | Why RAG (Confidential & Live Data), Retrieval-Augmented-Generation Flow, Text Chunking, Vector Embeddings, Cosine Similarity & Vector Databases (`Pinecone`) |
-| **DAY-5** | [`DAY-5 (end-to-end-rag-project)`](./DAY-5%20(end-to-end-rag-project)/readme.md) | `01:55:38 – 02:51:26` | Full RAG Project (`NovaByte HR Policy Bot`): Pinecone Index Setup, `PDFLoader`, `RecursiveCharacterTextSplitter`, `PineconeStore`, `similaritySearch` & Grounded Prompts |
+| Day / Chapter | Folder & Guide | Core Topics Covered |
+| :--- | :--- | :--- |
+| **DAY-1** | [`DAY-1 (genai-and-llm-internals)/README.md`](./DAY-1%20(genai-and-llm-internals)/README.md) | AI vs GenAI, LLMs, Tokenization & Detokenization, Context vs Context Window, Running Models (`Ollama` Local, Cloud, Hosted APIs), Express + Gemini SDK & LangChain.js, Streaming (`for await`), Temperature & Max Tokens, Message Roles (`System`, `Human`) |
+| **DAY-2** | [`DAY-2 (ai-agents-and-langgraph)/README.md`](./DAY-2%20(ai-agents-and-langgraph)/README.md) | What is an AI Agent, Tool Calling (Built-in `TavilySearch` + Custom Tools with `Zod`), `createAgent` vs **LangGraph** (`StateGraph`, Nodes, Solid & Conditional Edges, `bindTools`, `ToolNode`) |
+| **DAY-3** | [`DAY-3 (memory-and-hitl)/README.md`](./DAY-3%20(memory-and-hitl)/README.md) | Short-Term Memory (Thread-level) vs Long-Term Memory (Cross-session), Checkpointers (`MemorySaver` & `MongoDBSaver`), Custom `StateSchema`, **Human-in-the-Loop (HITL)** using `interrupt()` & `Command({ resume })` |
+| **DAY-4** | [`DAY-4 (rag-embeddings-and-vectordb)/README.md`](./DAY-4%20(rag-embeddings-and-vectordb)/README.md) | Retrieval-Augmented Generation (RAG), PDF Parsing (`pdf-parse`), Chunking (`RecursiveCharacterTextSplitter`, `chunkSize` & `chunkOverlap`), Vector Embeddings, **Qdrant Cloud Vector DB**, Similarity Search & Context-Grounded Express API |
+| **DAY-5** | [`DAY-5 (mcp-server-and-client)/README.md`](./DAY-5%20(mcp-server-and-client)/README.md) | Model Context Protocol (MCP) Architecture (MCP Host, MCP Client, MCP Server), Tools/Resources/Prompts, Transport Layers (`stdio` vs Streamable HTTP), Building Custom MCP Server & Client in Node.js |
 
 ---
 
-## 🏗️ End-to-End RAG Architecture (Capstone Flow)
+## 🏗️ Complete Agentic AI Architecture (Big Picture)
 
 ```text
-  [1] Company Policy PDF
-         │
-         ▼
-  [2] Text Splitter (Chunks: size 500, overlap 100)
-         │
-         ▼
-  [3] Embedding Model (multilingual-e5-large → 1024-dim Vectors)
-         │
-         ▼
-  [4] Pinecone Vector Database (Stored inside Index + Namespace)
-         │
-         ▼  (User asks a question)
-  [5] Similarity Search (Top-K relevant chunks retrieved)
-         │
-         ▼
-  [6] Augmented Prompt (Retrieved Context + User Question) ──► Groq LLM ──► Grounded Answer!
+  User Prompt (POST /chat)
+       │
+       ▼
+  ┌──────────────────────────────────────────────────────────┐
+  │ LangGraph Agent Workflow (with Checkpointer Memory)      │
+  │                                                          │
+  │  [START] ──► [Agent Node (LLM)] ──► Needs Tool / Action? │
+  │                    ▲                  │            │     │
+  │                    │            (Yes) │       (No) │     │
+  │                    │                  ▼            ▼     │
+  │             [Tool / HITL Node]   [interrupt()]   [END]   │
+  │             (MCP / Tavily / RAG)   (Approval)            │
+  └──────────────────────────────────────────────────────────┘
 ```
 
 ---
 
-## 📂 Repository Folder Structure
+## 📂 Recommended Folder Structure
+
+*(Tip: Uniformity ke liye saare folders mein consistent spacing rakhein aur root file ka naam `README.md` rakhein)*
 
 ```text
 GEN_AI/
-├── README.md                                  # 👈 Master 5-Day Roadmap
+├── README.md                                  # 👈 Master 5-Day Agentic AI Roadmap
 ├── DAY-1 (genai-and-llm-internals)/
-│   └── README.md
-├── DAY-2 (running-llms-and-langchain)/
 │   ├── README.md
 │   └── code/
-│       └── index.js
-├── DAY-3 (prompt-engineering-and-tokens)/
-│   └── README.md
+├── DAY-2 (ai-agents-and-langgraph)/
+│   ├── README.md
+│   └── code/
+├── DAY-3 (memory-and-hitl)/
+│   ├── README.md
+│   └── code/
 ├── DAY-4 (rag-embeddings-and-vectordb)/
-│   └── README.md
-└── DAY-5 (end-to-end-rag-project)/
+│   ├── README.md
+│   └── code/
+└── DAY-5 (mcp-server-and-client)/
     ├── README.md
     └── code/
-        ├── data/
-        ├── src/
-        │   ├── llm.js
-        │   ├── pinecone.js
-        │   ├── ingest.js
-        │   └── ask.js
-        └── server.js
 ```
 
 ---
 
 ## 🛠️ Tech Stack & Prerequisites
 
-- **Prerequisites:** JavaScript ES6+ (`async/await`, `Promises`, ES Modules `import/export`, `.map()`, `.join()`), Node.js basics (`npm init`, `.env`)
-- **Runtime:** Node.js (v20+ / v22+ recommended)
-- **AI Framework:** `langchain`, `@langchain/core`, `@langchain/community`, `@langchain/textsplitters`
-- **LLM Provider:** Groq Cloud (`@langchain/groq`)
-- **Vector Database:** Pinecone (`@pinecone-database/pinecone`, `@langchain/pinecone`)
-- **PDF Parser:** `pdf-parse`
+### Prerequisites
+* **JavaScript (ES6+):** `async/await`, `Promises`, `for await...of` loops, ES Modules (`import/export`), Array methods (`.map()`, `.join()`)
+* **Node.js & Express Basics:** REST APIs (`POST`), `express.json()`, `.env` configuration (`dotenv`)
+
+### Core Packages Used Across 5 Days
+* **AI & Orchestration:** `langchain`, `@langchain/core`, `@langchain/langgraph`, `@langchain/langgraph-prebuilt`
+* **LLM Providers:** `@google/genai`, `@langchain/google-genai`, `@langchain/groq`
+* **Tools & Validation:** `@langchain/tavily`, `zod`
+* **Memory & Databases:** `mongodb`, `@langchain/langgraph-checkpoint-mongodb`
+* **RAG & Vector Store:** `@langchain/qdrant`, `@langchain/textsplitters`, `pdf-parse`
+* **Model Context Protocol:** `@modelcontextprotocol/sdk`
 
 ---
 
 ## 🚀 Kaise Padhein?
 
-1. **DAY-1** se sequentially shuru karein — har chapter agle chapter ka base banata hai.
-2. **DAY-2** aur **DAY-5** ke Node.js code ko apne terminal par run karke test karein.
-3. Har `README.md` ke end mein diye gaye **Interview Questions (English + Hinglish)** aur **Revision Checklist** se apni taiyari verify karein.
+1. **DAY-1** se shuru karein aur har concept ke peeche ka mental model samjhein.
+2. Har chapter ke code ko apne local Express server par chala kar **Thunder Client** ya **Postman** se test karein.
+3. Har `README.md` ke end mein diye gaye **Interview Questions (English + Exact Hinglish)** aur **Revision Checklist** se apni taiyari lock karein.
 
 ---
 
-⭐ **Happy Learning & Building with GenAI!**
+⭐ **Happy Learning & Building Agentic AI!**

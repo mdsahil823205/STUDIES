@@ -4,13 +4,17 @@
   "description": "> 📺 **Video Reference:** `00:02:45 – 00:20:22` | **Folder:** `01-genai-and-llm-internals/README.md`",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "npx nodemon server.js"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs",
+  "type": "module",
   "dependencies": {
-    "express": "^5.3.0"
+    "@google/genai": "^3.9.0",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "groq-sdk": "^1.6.0"
   }
 }
