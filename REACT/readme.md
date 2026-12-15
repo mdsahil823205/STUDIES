@@ -41,3 +41,7 @@ day-40 useeffect lifeCycle
 day-41 React Memo
 day-42 useMemo()
 day-43 useCallBack()
+day-44 performance optimization in react using react.memo useMemo useCallback
+day-45 forwardRef in react
+day-46 code-splitting technique using react.lazy()
+day-47 virtualization in React

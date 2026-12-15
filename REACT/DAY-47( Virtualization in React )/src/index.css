@@ -1,0 +1,10 @@
+@import "tailwindcss";
+.hide-scrollbar {
+  overflow: auto; /* Ensures the element can still scroll */
+  scrollbar-width: none; /* Firefox, Chrome 121+, Edge 121+, Safari 18.2+ */
+  -ms-overflow-style: none; /* Legacy Internet Explorer and Edge */
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none; /* Older Chrome, Safari, and Opera */
+}
