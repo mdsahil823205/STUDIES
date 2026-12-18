@@ -1,1 +1,6 @@
 .env
+STUDIES/**/.env
+STUDIES/**/.env.*
+**/.env
+**/.env.*
+/GEN_AI/**.env

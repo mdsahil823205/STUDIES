@@ -8,7 +8,7 @@ const geminiController = async (req, res) => {
     try {
         const { userinput } = req.query;
         const response = await ai.models.generateContent({
-            model: "gemini-2.5-flash", // Replace with your valid model name
+            model: "gemini-2.5-flash", // Always Replace with your valid model name
             contents: userinput,
         });
         return res.status(200).json({
