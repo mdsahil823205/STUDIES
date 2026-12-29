@@ -1,7 +1,8 @@
-import OtpModel from "../../model/otp.model.js";
+import OtpModel from "../../authentication/model/otp.model.js";
+import userModel from "../../authentication/model/user.model.js";
+import { sendAuthTokens } from "../../authentication/configs/sendAuthCookie.js";
 import bcrypt from "bcryptjs";
-import userModel from "../../model/user.model.js";
-import { sendAuthTokens } from "../../configs/sendAuthCookie.js";
+
 const verifyOtpController = async (req, res) => {
   try {
     const { email, otp, purpose = "register" } = req.body;

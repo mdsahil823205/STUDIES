@@ -1,4 +1,4 @@
-import config from "../configs/config.js";
+import config from "../../../configs/config.js";
 import crypto from "crypto";
 import nodemailer from "nodemailer";
 

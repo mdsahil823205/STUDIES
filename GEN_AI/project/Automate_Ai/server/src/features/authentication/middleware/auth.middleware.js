@@ -1,6 +1,6 @@
 import jwt from "jsonwebtoken"
-import userModel from "../model/user.model.js"
-import config from "../configs/config.js"
+import userModel from "../../authentication/model/user.model.js"
+import config from "../../../configs/config.js"
 const authMiddleware = async (req, res, next) => {
     try {
         // 1. Cookie se accessToken nikalenge

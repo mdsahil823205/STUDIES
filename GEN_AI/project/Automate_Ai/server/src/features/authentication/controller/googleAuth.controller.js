@@ -1,7 +1,7 @@
 import { OAuth2Client } from "google-auth-library";
-import config from "../../configs/config.js";
-import userModel from "../../model/user.model.js";
-import { sendAuthTokens } from "../../configs/sendAuthCookie.js";
+import config from "../../../configs/config.js";
+import { sendAuthTokens } from "../../authentication/configs/sendAuthCookie.js";
+import userModel from "../../authentication/model/user.model.js";
 
 const googleClient = new OAuth2Client(config.GOOGLE_CLIENT_ID);
 

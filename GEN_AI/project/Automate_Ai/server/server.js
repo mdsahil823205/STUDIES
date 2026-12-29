@@ -2,7 +2,7 @@ import "dotenv/config";
 import express from "express";
 import config from "./src/configs/config.js";
 import dbConnect from "./src/configs/dbConnect.js";
-import authRouter from "./src/routes/auth.route.js";
+import authRouter from "./src/features/authentication/routes/auth.route.js";
 import morgan from "morgan";
 import cookieParser from "cookie-parser";
 import cors from "cors"

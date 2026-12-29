@@ -1,7 +1,7 @@
-import { sendAuthTokens } from "../../configs/sendAuthCookie.js";
-import userModel from "../../model/user.model.js";
-import OtpModel from "../../model/otp.model.js";
-import { generateOtp, sendOtpEmail } from "../../utils/sendOtp.js"
+import { sendAuthTokens } from "../../authentication/configs/sendAuthCookie.js";
+import OtpModel from "../../authentication/model/otp.model.js";
+import userModel from "../../authentication/model/user.model.js";
+import { generateOtp, sendOtpEmail } from "../../authentication/utils/sendOtp.js";
 import bcrypt from "bcryptjs";
 // email+password login
 export const loginController = async (req, res) => {

@@ -1,7 +1,8 @@
 import jwt from "jsonwebtoken";
-import config from "../../configs/config.js";
-import userModel from "../../model/user.model.js";
-import { cookieOptions, hashToken } from "../../configs/sendAuthCookie.js";
+import config from "../../../configs/config.js";
+import userModel from "../../authentication/model/user.model.js";
+import { cookieOptions, hashToken } from "../../authentication/configs/sendAuthCookie.js";
+
 const refreshTokenController = async (req, res) => {
     try {
         // 1. frontend se refresh token laayenge

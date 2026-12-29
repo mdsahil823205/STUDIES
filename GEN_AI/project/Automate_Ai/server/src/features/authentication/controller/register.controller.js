@@ -1,7 +1,7 @@
 import bcrypt from "bcryptjs";
-import OtpModel from "../../model/otp.model.js";
-import userModel from "../../model/user.model.js";
-import { generateOtp, sendOtpEmail } from "../../utils/sendOtp.js";
+import OtpModel from "../../authentication/model/otp.model.js";
+import userModel from "../../authentication/model/user.model.js";
+import { generateOtp, sendOtpEmail } from "../../authentication/utils/sendOtp.js";
 export const registerController = async (req, res) => {
   try {
     // 1. Validated data laaiyenge frontend se and req.body me clean hoke aayegi

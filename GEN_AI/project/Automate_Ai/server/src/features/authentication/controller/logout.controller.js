@@ -1,5 +1,5 @@
-import { cookieOptions, hashToken } from "../../configs/sendAuthCookie.js";
-import userModel from "../../model/user.model.js";
+import { cookieOptions, hashToken } from "../../authentication/configs/sendAuthCookie.js";
+import userModel from "../../authentication/model/user.model.js";
 
 const logoutController = async (req, res) => {
     try {
