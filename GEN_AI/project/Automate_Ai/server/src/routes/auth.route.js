@@ -35,7 +35,7 @@ router.post("/google", googleAuthController);
 router.get("/me", authMiddleware, getMeController);
 
 //====================log out===================================================
-router.get("/logout", logoutController);
+router.post("/logout", logoutController);
 
 //====================refresh token===================================================
 // refresh token to generate for access token

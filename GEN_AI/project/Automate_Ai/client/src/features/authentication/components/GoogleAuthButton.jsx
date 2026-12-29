@@ -12,7 +12,7 @@ const GoogleAuthButton = () => {
 
     const result = await loginWithGoogle(idToken);
     if (result.success) {
-      navigate("/dashboard", { replace: true });
+      navigate("/welcome", { replace: true });
     }
   }
 
