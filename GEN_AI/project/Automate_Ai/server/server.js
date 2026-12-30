@@ -6,6 +6,7 @@ import authRouter from "./src/features/authentication/routes/auth.route.js";
 import morgan from "morgan";
 import cookieParser from "cookie-parser";
 import cors from "cors"
+import AgentRouter from "./src/features/agents/routes/agent.route.js";
 const app = express();
 
 app.use(express.json());
@@ -23,6 +24,8 @@ const port = config.PORT_SECRET || 3000;
 
 //auth routes
 app.use("/api/auth", authRouter);
+//agent routes
+app.use("/api/agents", AgentRouter);
 
 dbConnect();
 app.listen(port, () => {

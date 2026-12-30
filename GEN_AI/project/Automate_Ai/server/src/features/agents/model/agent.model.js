@@ -45,4 +45,5 @@ const agentSchema = new mongoose.Schema({
         default: true,
     },
 }, { timestamps: true })
-export const AgentModel = mongoose.model("Agent", agentSchema);
+const AgentModel = mongoose.model("Agent", agentSchema);
+export default AgentModel
